@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Minecraft: voar sem travar</title>
+<meta name="description" content="Por que o servidor de Minecraft travava ao voar e o que resolveu nos testes"><style>@font-face{font-family:Monocraft;src:url(monocraft.woff2) format("woff2");font-display:swap}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:#1d1a17;color:#ece6da;font:16px/1.65 Monocraft,monospace}
+header{background:linear-gradient(#6fae3f 0 18px,#5b9133 18px 24px,#6d4c33 24px);padding:52px 16px 28px}
+main,header>div{max-width:920px;margin:auto}main{padding:8px 16px 60px}
+h1{font-size:clamp(1.5rem,5vw,2.3rem);line-height:1.25;margin:0 0 12px;color:#fff;text-shadow:3px 3px 0 #0007}
+h2{color:#a4d86f;font-size:1.35rem;line-height:1.35;margin:2.2em 0 .6em}h3{color:#f0c674;font-size:1.05rem;margin:1.8em 0 .5em}
+a{color:#8fd0ff}a:focus-visible{outline:3px solid #f0c674;outline-offset:2px}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}nav a{background:#8b8b8b;color:#111;text-decoration:none;padding:7px 12px;border:3px solid;border-color:#dcdcdc #4a4a4a #4a4a4a #dcdcdc}nav a:hover{background:#a6c98a}
+article{background:#28241f;border:3px solid #0d0b0a;padding:4px 20px 20px;margin:28px 0}article h2{margin-top:.9em}
+.t{overflow-x:auto;margin:1em 0}table{border-collapse:collapse;width:100%;font-size:.88rem}th,td{border:2px solid #4c443a;padding:8px 10px;text-align:left;vertical-align:top}th{background:#3a332b;color:#f0c674}
+code{background:#0f0d0c;color:#b9e08e;padding:1px 5px;font-family:inherit;font-size:.9em;overflow-wrap:anywhere}li{margin:.35em 0}
+@media(max-width:560px){body{font-size:14px}article{padding:4px 12px 14px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}</style></head>
+<body><header><div><h1>Minecraft: voar sem travar</h1><nav><a href="#r1">O voo</a><a href="#r2">As quedas</a><a href="#r3">Como gerar o terreno</a><a href="#r4">Juntar os mundos sem perder construções</a><a href="#r5">Mods e ajustes</a><a href="#r6">Mesa de esquemas do Create</a></nav></div></header><main>
+<p>Como descobrimos por que o servidor travava quando alguém voava de avião, e o que resolveu nos testes.</p>
+<p>Cenário: Minecraft 1.21.1 Fabric, uns 90 mods, Distant Horizons 3.5.0, Create e aviões do Immersive Aircraft. Um amigo hospeda o mundo por LAN aberta, e os outros entram pelo Hamachi.</p>
+<h2>Resumo</h2>
+<div class="t"><table>
+<thead>
+<tr>
+<th>Problema</th>
+<th>Causa</th>
+<th>O que fazer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>O servidor trava quando alguém voa</td>
+<td>precisa criar terreno novo sem parar</td>
+<td>gerar o terreno antes ou usar o C2ME: <strong>zero travadas no teste</strong></td>
+</tr>
+<tr>
+<td>O avião é puxado de volta</td>
+<td>os movimentos chegam acumulados, e o servidor recusa</td>
+<td>menos travadas ajudam; pausas de rede ainda causam isso</td>
+</tr>
+<tr>
+<td>"Tempo esgotado"</td>
+<td>a conexão fica uns 15 segundos sem resposta</td>
+<td><strong>causa ainda não provada</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h3>Voo de 50 segundos, em três rotas</h3>
+<div class="t"><table>
+<thead>
+<tr>
+<th>Situação</th>
+<th>Tempo travado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Terreno novo, visão 16</td>
+<td>31 s, 1 s e 6 s</td>
+</tr>
+<tr>
+<td>Terreno novo, visão 10</td>
+<td>33 s, 1 s e 8 s</td>
+</tr>
+<tr>
+<td><strong>Terreno já gerado, visão 16</strong></td>
+<td><strong>0 s, 0 s e 0 s</strong></td>
+</tr>
+<tr>
+<td><strong>Terreno novo com C2ME, visão 16</strong></td>
+<td><strong>0 s, 0 s e 0 s</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Os testes foram em servidor sem tela, com jogadores simulados e sem internet no meio. Servem para comparar, não para prever o número exato em outro PC.</p>
+<h2>Prós de gerar o mundo antes</h2>
+<ul>
+<li><strong>Voo sem travada:</strong> nas três rotas do teste, o tempo travado caiu para zero.</li>
+<li><strong>Mais terreno pronto à frente:</strong> uns 16 chunks, contra 5 a 7 no terreno novo.</li>
+<li><strong>Menos peso para quem hospeda:</strong> o PC não cria terreno durante o jogo.</li>
+<li><strong>Trabalho feito uma vez só:</strong> fora da hora de jogar, e pode ser em outro PC.</li>
+<li><strong>Visão de longe pronta:</strong> o Distant Horizons já sai preenchido. Copiar isso para cada jogador ainda está em teste.</li>
+<li><strong>Dá para parar e continuar:</strong> a geração segue de onde estava.</li>
+<li><strong>Mesmo mundo:</strong> a semente é a mesma, e as construções ficaram intactas nos testes em cópias.</li>
+</ul>
+<h2>Contras</h2>
+<ul>
+<li><strong>Espaço:</strong> uns 8 GB até 5.000 blocos da base e uns 35 GB até 10.700, pela nossa conta.</li>
+<li><strong>Tempo:</strong> leva horas e usa o processador inteiro.</li>
+<li><strong>Tem limite:</strong> fora da área gerada, a travada volta. Por isso vale usar o C2ME junto.</li>
+<li><strong>Fica fixo:</strong> se mudar os mods de terreno depois, o que já foi gerado não muda.</li>
+<li><strong>Não corrige quedas de conexão.</strong></li>
+</ul>
+<h2>Relatórios</h2>
+<ol>
+<li><a href="#r1">O voo</a></li>
+<li><a href="#r2">As quedas</a></li>
+<li><a href="#r3">Como gerar o terreno</a></li>
+<li><a href="#r4">Juntar os mundos sem perder construções</a></li>
+<li><a href="#r5">Mods e ajustes</a></li>
+<li><a href="#r6">Mesa de esquemas do Create</a></li>
+</ol>
+<h2>Ferramentas</h2>
+<p>Em Python, na pasta <a href="https://github.com/fungifroggy/minecraft-voo-sem-travar/tree/main/ferramentas"><code>ferramentas</code></a>. <strong>Feche o jogo e guarde uma cópia do mundo antes de usar.</strong> Sem <code>--aplicar</code>, os três primeiros só contam, sem mudar nada.</p>
+<div class="t"><table>
+<thead>
+<tr>
+<th>Programa</th>
+<th>Para que serve</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>juntar_lod.py ORIGEM DESTINO</code></td>
+<td>leva a visão de longe para o outro mundo; rodar antes do <code>juntar.py</code></td>
+</tr>
+<tr>
+<td><code>juntar.py ORIGEM DESTINO</code></td>
+<td>leva só o terreno que falta no destino</td>
+</tr>
+<tr>
+<td><code>lod_jogador.py GERADO MUNDO JOGADOR</code></td>
+<td>completa a visão de longe no PC de um jogador</td>
+</tr>
+<tr>
+<td><code>corrige_mesa_esquema.py ORIGINAL NOVO</code></td>
+<td>arruma a tela da mesa de esquemas; precisa de Pillow e NumPy</td>
+</tr>
+</tbody>
+</table></div>
+<p>Testados em Linux, com Minecraft 1.21.1 e Distant Horizons 3.5.0.</p>
+<h2>O que falta testar</h2>
+<ul>
+<li>O mundo grande, que ainda está sendo gerado.</li>
+<li>As quedas, com servidor e jogador no mesmo PC.</li>
+<li>O resultado dentro do jogo, com todo mundo jogando.</li>
+</ul>
+<h2>O que não está aqui</h2>
+<p>Mundo, mods e texturas não estão no projeto. Baixe cada mod na página do autor. Este projeto não é oficial e não tem ligação com a Mojang, a Microsoft nem os autores dos mods.</p>
+<p>Licença dos programas e textos: MIT. A fonte da página é a <a href="https://github.com/IdreesInc/Monocraft">Monocraft</a>, licença OFL.</p><article id="r1"><h2>O voo</h2>
+<p><strong>O servidor trava porque precisa criar terreno novo enquanto o avião anda. Com o terreno pronto, ou com o C2ME, as travadas foram a zero no teste.</strong></p>
+<h3>Como foi o teste</h3>
+<ul>
+<li>Servidor sem tela, com os mods e as configurações do mundo de verdade.</li>
+<li>Dois jogadores simulados, lado a lado, a 21 blocos por segundo.</li>
+<li>As mesmas três rotas, por 50 segundos cada, sempre em uma cópia nova.</li>
+<li>Travada é quando o servidor passa mais de meio segundo sem atualizar.</li>
+</ul>
+<h3>Resultado</h3>
+<div class="t"><table>
+<thead>
+<tr>
+<th>Situação</th>
+<th>Travadas</th>
+<th>Tempo travado</th>
+<th>Chunks prontos à frente</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Terreno novo, visão 16</td>
+<td>30 / 1 / 6</td>
+<td>31 / 1 / 6 s</td>
+<td>6,9 / 5,8 / 5,2</td>
+</tr>
+<tr>
+<td>Terreno novo, visão 10</td>
+<td>30 / 1 / 8</td>
+<td>33 / 1 / 8 s</td>
+<td>5,6 / 4,4 / 4,0</td>
+</tr>
+<tr>
+<td>Terreno novo, Distant Horizons gerando</td>
+<td>26 / 1 / 6</td>
+<td>33 / 1 / 8 s</td>
+<td>6,8 / 4,6 / 4,8</td>
+</tr>
+<tr>
+<td><strong>Terreno pronto, visão 16</strong></td>
+<td><strong>0 / 0 / 0</strong></td>
+<td><strong>0 s</strong></td>
+<td>15,7 / 16 / 16</td>
+</tr>
+<tr>
+<td><strong>Terreno novo com C2ME</strong></td>
+<td><strong>0 / 0 / 0</strong></td>
+<td><strong>0 s</strong></td>
+<td>10,4 / 16 / 15,6</td>
+</tr>
+<tr>
+<td><strong>C2ME com o Distant Horizons gerando</strong></td>
+<td><strong>0 / 0 / 0</strong></td>
+<td><strong>0 s</strong></td>
+<td>8,4 / 14,2 / 13,7</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>A rota faz diferença:</strong> repetir na ordem inversa deu o mesmo resultado. Não era só o servidor esquentando.</li>
+<li><strong>Baixar a visão não ajudou.</strong> Dá para continuar com 16.</li>
+</ul>
+<h3>Por que o avião é puxado de volta</h3>
+<p>Quando os movimentos ficam presos e chegam todos juntos, o servidor acha que o avião andou rápido demais e recusa. O aviso no registro é "moved too quickly".</p>
+<div class="t"><table>
+<thead>
+<tr>
+<th>Tempo preso</th>
+<th>O avião andou</th>
+<th>Puxado de volta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0,25 s</td>
+<td>5,3 blocos</td>
+<td>nada</td>
+</tr>
+<tr>
+<td>0,5 s</td>
+<td>10,5 blocos</td>
+<td>1 bloco</td>
+</tr>
+<tr>
+<td>2 s</td>
+<td>42 blocos</td>
+<td>32,5 blocos</td>
+</tr>
+<tr>
+<td>3 s</td>
+<td>63 blocos</td>
+<td>53,5 blocos</td>
+</tr>
+</tbody>
+</table></div>
+<p>Uma pausa na rede faz o mesmo. Por isso, terreno pronto tira as travadas, mas não todos os puxões.</p>
+<h3>Limites</h3>
+<p>Não testamos a rede de verdade, o Hamachi nem o jogo com tela.</p></article><article id="r2"><h2>As quedas</h2>
+<p><strong>As quedas são um problema separado das travadas. A causa ainda não está provada.</strong></p>
+<h3>O que acontece</h3>
+<p>O servidor pergunta "está aí?" a cada 15 segundos. Se a resposta não chega até a próxima pergunta, ele derruba o jogador com "Tempo esgotado". Isso está no código do Minecraft 1.21.1.</p>
+<p>As sete quedas do dia tiveram essa mensagem. Também caiu quem estava parado na base, então voar não é condição para cair.</p>
+<h3>O que sabemos</h3>
+<ul>
+<li>Em uma das quedas, o servidor estava funcionando: recebeu uma mensagem do chat na hora. Quem jogava deste lado só a viu uns 10 segundos depois.</li>
+<li>Na gravação da rede, em quase três horas fora das quedas, não houve nenhum buraco até o roteador nem até a internet.</li>
+<li>Perto de um grupo de quedas, este lado levou de 5 a 14 segundos para alcançar o próprio roteador.</li>
+<li>Não houve crash no jogo.</li>
+</ul>
+<h3>Suspeitas</h3>
+<ol>
+<li><strong>Pausa na rede</strong> de qualquer um dos lados, ou no Hamachi.</li>
+<li><strong>Fila de envio cheia:</strong> a visão de longe do Distant Horizons usa a mesma conexão da pergunta "está aí?". Se a fila passar de 15 segundos, o jogador cai, mesmo com a internet boa.</li>
+<li><strong>Bloqueador de anúncios deste lado,</strong> que refazia a rede às vezes. Já foi ajustado, mas não está provado como causa.</li>
+</ol>
+<h3>Próximo teste</h3>
+<p>Servidor e jogador no mesmo PC, sem internet no meio. Se cair igual, o problema é do servidor. Se não cair, está no caminho.</p></article><article id="r3"><h2>Como gerar o terreno</h2>
+<p><strong>Guarde uma cópia do mundo antes de tudo.</strong></p>
+<h3>O que usamos</h3>
+<p>Um servidor dedicado com os mesmos mods de terreno do mundo, mais:</p>
+<ul>
+<li>Distant Horizons 3.5.0, com <code>INTERNAL_SERVER</code> e <code>CHUNKS_ONLY</code></li>
+<li>C2ME 0.4.0-alpha.0.30, que usa todos os núcleos</li>
+</ul>
+<p>O comando é <code>/dh pregen start minecraft:overworld X Z RAIO</code>, com o raio em chunks. Ele cria o terreno e a visão de longe de uma vez só.</p>
+<h3>Medidas em um Ryzen 5 4600G</h3>
+<div class="t"><table>
+<thead>
+<tr>
+<th>Modo</th>
+<th>Chunks por segundo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Chunky com C2ME, sem visão de longe, 8 threads</td>
+<td>58</td>
+</tr>
+<tr>
+<td>Distant Horizons com C2ME, 8 threads</td>
+<td>36 a 49</td>
+</tr>
+</tbody>
+</table></div>
+<p>Com 12 threads e o mundo grande, o ritmo está variando entre uns 50 e 150.</p>
+<div class="t"><table>
+<thead>
+<tr>
+<th>Raio em volta da base</th>
+<th>Tamanho previsto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5.000 blocos</td>
+<td>uns 8 GB</td>
+</tr>
+<tr>
+<td>8.000 blocos</td>
+<td>uns 20 GB</td>
+</tr>
+<tr>
+<td>10.700 blocos</td>
+<td>uns 35 GB</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Cuidados que aprendemos</h3>
+<ul>
+<li><strong>O Distant Horizons pula onde já tem visão de longe,</strong> mesmo que o terreno não exista. Tire o <code>DistantHorizons.sqlite</code> antigo da pasta <code>data</code> do mundo e guarde.</li>
+<li><strong><code>/dh pregen</code> só existe em servidor dedicado.</strong> Em mundo aberto para LAN, use o Chunky, com o Distant Horizons fora da pasta de mods enquanto gera.</li>
+<li><strong>Memória:</strong> com 16 GB no PC, 9 GB para o Java apertou o resto. Com 7 GB ficou bom.</li>
+<li><strong>Os minérios do Create aparecem no terreno novo:</strong> o zinco estava em quase todos os chunks da amostra.</li>
+</ul>
+<h3>Gerar no próprio PC, com o Chunky</h3>
+<ol>
+<li>Guarde uma cópia do mundo e tire o Distant Horizons da pasta de mods.</li>
+<li>Abra o mundo para LAN com comandos ligados.</li>
+<li>Digite <code>/chunky world minecraft:overworld</code>, <code>/chunky center X Z</code>, <code>/chunky radius 5000</code> e <code>/chunky start</code>.</li>
+<li>Para parar e voltar: <code>/chunky pause</code> e <code>/chunky continue</code>.</li>
+<li>No fim, coloque o Distant Horizons de volta.</li>
+</ol>
+<p>Este último caminho só foi testado em servidor sem tela.</p></article><article id="r4"><h2>Juntar os mundos sem perder construções</h2>
+<p><strong>Dá para gerar em uma cópia e depois levar só o terreno novo para o mundo atual.</strong> O programa nunca troca um chunk pronto do destino.</p>
+<h3>Prova em cópias</h3>
+<p>Simulamos 167 obras feitas depois da cópia, com baús e entidades, e juntamos os mundos.</p>
+<div class="t"><table>
+<thead>
+<tr>
+<th>Conferência</th>
+<th>Resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Obras completas</td>
+<td>167 de 167</td>
+</tr>
+<tr>
+<td>Chunks prontos que já existiam</td>
+<td>69.987 de 69.987 iguais</td>
+</tr>
+<tr>
+<td>Outros arquivos do mundo</td>
+<td>230 iguais</td>
+</tr>
+<tr>
+<td>Chunks novos</td>
+<td>9.693</td>
+</tr>
+<tr>
+<td>Entidades repetidas</td>
+<td>nenhuma</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Regras</h3>
+<ul>
+<li>A semente e a versão precisam ser as mesmas. O programa confere e para se não forem.</li>
+<li>Os mods de terreno também precisam ser os mesmos. <strong>Isso o programa não confere.</strong></li>
+<li>O destino tem que ser o mundo <strong>mais novo</strong>. Ninguém joga até a troca terminar.</li>
+<li>Não copie o arquivo do Distant Horizons por cima do outro: ele não conhece as obras novas.</li>
+</ul>
+<h3>Limites</h3>
+<ul>
+<li>Só leva o mundo normal. Nether e End ficam como estão.</li>
+<li>Árvores podem sair cortadas na emenda.</li>
+<li>Falta provar com o mundo grande e ver dentro do jogo.</li>
+</ul></article><article id="r5"><h2>Mods e ajustes</h2>
+<p>Tudo aqui é para <strong>quem hospeda</strong>. Os outros jogadores não precisam instalar nada. Mude uma coisa por vez.</p>
+<div class="t"><table>
+<thead>
+<tr>
+<th>Mod</th>
+<th>Decisão</th>
+<th>Motivo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://modrinth.com/mod/c2me-fabric">C2ME</a> 0.4.0-alpha.0.30</td>
+<td>usar</td>
+<td>zerou as travadas no voo simulado. É alfa: guarde uma cópia do mundo</td>
+</tr>
+<tr>
+<td><a href="https://modrinth.com/mod/im-fast">Im-Fast</a></td>
+<td>esperar</td>
+<td>tira o limite que puxa o avião de volta, mas ainda não testamos voando</td>
+</tr>
+<tr>
+<td>Krypton, Lithium, Noisium, ModernFix, FerriteCore, ServerCore</td>
+<td>manter</td>
+<td>abriram junto com o C2ME, sem erro</td>
+</tr>
+<tr>
+<td>Packet Fixer, VMP, ScalableLux</td>
+<td>não pôr</td>
+<td>nenhum erro nos registros justifica</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Distant Horizons, para testar</h3>
+<p>No arquivo <code>DistantHorizons.toml</code> de quem hospeda:</p>
+<ul>
+<li><code>limitIfServerUnhealthy = true</code></li>
+<li><code>pauseIfMovingQuickly = true</code></li>
+<li><code>playerBandwidthLimit = 200</code></li>
+<li><code>globalBandwidthLimit = 400</code></li>
+<li><code>enableAdaptiveTransferSpeed = true</code></li>
+</ul>
+<p>O <a href="https://gitlab.com/distant-horizons-team/distant-horizons/-/wikis/1-user-guide/1-frequently-asked-questions/5-server-owners/Server-Owners">guia oficial</a> manda diminuir o envio quando aparece "Timed out". Os números são escolha nossa e <strong>ainda não foram testados</strong>.</p>
+<h3>Conflitos</h3>
+<p>Nenhum dos mods instalados está na <a href="https://gitlab.com/distant-horizons-team/distant-horizons/-/wikis/1-user-guide/1-frequently-asked-questions/4-mod-support/Mod-Support">lista oficial de incompatíveis</a> do Distant Horizons.</p></article><article id="r6"><h2>Mesa de esquemas do Create</h2>
+<p><strong>A tela aparecia cortada e fora do lugar.</strong> No Create Reforged 6.0.10.4, uma versão não oficial para Fabric, o código recorta as posições antigas da imagem, mas as texturas são da versão nova.</p>
+<p>O programa <code>corrige_mesa_esquema.py</code> recebe o pacote de texturas do Create 6.0.10 que você já tem e cria outro, com duas imagens nas posições que o mod espera. O código do mod não muda.</p>
+<div class="t"><table>
+<thead>
+<tr>
+<th>Tela</th>
+<th>Situação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mesa de esquemas</td>
+<td>posição e altura corrigidas</td>
+</tr>
+<tr>
+<td>Barra de progresso</td>
+<td>corrigida</td>
+</tr>
+<tr>
+<td>Posicionar esquema</td>
+<td>corrigida</td>
+</tr>
+<tr>
+<td>Salvar esquema</td>
+<td>altura corrigida</td>
+</tr>
+</tbody>
+</table></div>
+<p>As posições batem com as que o mod usa. <strong>Falta ver dentro do jogo.</strong></p>
+<p>As texturas são do Create e não estão neste projeto.</p></article></main></body></html>
