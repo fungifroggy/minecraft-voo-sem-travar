@@ -73,15 +73,26 @@ code{background:#0f0d0c;color:#b9e08e;padding:1px 5px;font-family:inherit;font-s
 <td><strong>0 s nos nove voos</strong></td>
 </tr>
 <tr>
+<td><strong>Mundo de 10.000 blocos gerado, três rotas perto da borda, uma vez cada</strong></td>
+<td><strong>0 s nos três voos</strong></td>
+</tr>
+<tr>
 <td><strong>Terreno novo com C2ME, visão 16</strong></td>
 <td><strong>0 s, 0 s e 0 s</strong></td>
 </tr>
 </tbody>
 </table></div>
 <p>Os testes foram em servidor sem tela, com jogadores simulados e sem internet no meio. Servem para comparar, não para prever o número exato em outro PC.</p>
+<h2>Novidades de 29 de dezembro</h2>
+<ul>
+<li><strong>Mundo de 10.000 blocos em volta da base:</strong> gerado em 4 horas e meia, sem passar de 71 graus.</li>
+<li><strong>Nada se perdeu:</strong> o terreno novo entrou no mundo que já estava sendo jogado, e os 22.418 chunks comparados continuaram iguais.</li>
+<li><strong>Voo com uma pessoa hospedando e outra jogando:</strong> nenhum aviso de travada e nenhum puxão no mundo gerado. Em terreno novo, quatro avisos e dez puxões.</li>
+<li><strong>Internet limitada:</strong> com 8, 4 e 2 megabits, o jogador voou sem cair. São resultados parciais.</li>
+</ul>
 <h2>Prós de gerar o mundo antes</h2>
 <ul>
-<li><strong>Voo sem travada:</strong> o tempo travado caiu para zero, também nos nove voos no mundo grande.</li>
+<li><strong>Voo sem travada:</strong> o tempo travado caiu para zero, também nos doze voos nos mundos grandes.</li>
 <li><strong>Menos puxões:</strong> 92% dos avisos de avião ou barco puxado vieram até 15 segundos depois de uma travada.</li>
 <li><strong>Mais terreno pronto à frente:</strong> uns 16 chunks, contra 5 a 7 no terreno novo.</li>
 <li><strong>Menos peso para quem hospeda:</strong> o PC não cria terreno durante o jogo.</li>
@@ -92,7 +103,7 @@ code{background:#0f0d0c;color:#b9e08e;padding:1px 5px;font-family:inherit;font-s
 </ul>
 <h2>Contras</h2>
 <ul>
-<li><strong>Espaço:</strong> 7,3 GB até 5.000 blocos da base. Até 10.700, uns 35 GB, pela nossa conta.</li>
+<li><strong>Espaço:</strong> 7,3 GB até 5.000 blocos da base. Até 10.000, 26 GB.</li>
 <li><strong>Tempo:</strong> leva horas e usa o processador inteiro.</li>
 <li><strong>Tem limite:</strong> fora da área gerada, a travada volta. Por isso vale usar o C2ME junto.</li>
 <li><strong>Fica fixo:</strong> se mudar os mods de terreno depois, o que já foi gerado não muda.</li>
@@ -138,9 +149,9 @@ code{background:#0f0d0c;color:#b9e08e;padding:1px 5px;font-family:inherit;font-s
 <p>Testados em Linux, com Minecraft 1.21.1 e Distant Horizons 3.5.0.</p>
 <h2>O que falta testar</h2>
 <ul>
-<li>As quedas, com a internet limitada e com o servidor congelado de propósito. Em andamento.</li>
+<li>As quedas, com a rede cortada e com o servidor congelado de propósito. O teste de internet limitada já começou.</li>
 <li>O jogo com e sem os mods suspeitos: Him, ssdh e uma opção do Lithium.</li>
-<li>O resultado dentro do jogo, com todo mundo jogando.</li>
+<li>O resultado dentro do jogo, com todo mundo jogando pela internet.</li>
 </ul>
 <h2>O que não está aqui</h2>
 <p>Mundo, mods e texturas não estão no projeto. Baixe cada mod na página do autor. Este projeto não é oficial e não tem ligação com a Mojang, a Microsoft nem os autores dos mods.</p>
@@ -201,6 +212,12 @@ code{background:#0f0d0c;color:#b9e08e;padding:1px 5px;font-family:inherit;font-s
 <td>16</td>
 </tr>
 <tr>
+<td><strong>Mundo de 10.000 blocos, três voos perto da borda</strong></td>
+<td><strong>0 em todos</strong></td>
+<td><strong>0 s</strong></td>
+<td>16</td>
+</tr>
+<tr>
 <td><strong>Terreno novo com C2ME</strong></td>
 <td><strong>0 / 0 / 0</strong></td>
 <td><strong>0 s</strong></td>
@@ -254,12 +271,45 @@ code{background:#0f0d0c;color:#b9e08e;padding:1px 5px;font-family:inherit;font-s
 <p>Nos registros do jogo de verdade, 580 de 629 avisos (92%) vieram até 15 segundos depois de uma travada do servidor. Já acontecia com barco, antes de existir avião no mundo.</p>
 <p>Pelo código, quem hospeda não é puxado de volta. Por isso o dono do mundo pode nem perceber o problema.</p>
 <p>Uma pausa na rede também prende os movimentos. Por isso, terreno pronto tira as travadas, mas não todos os puxões.</p>
+<h3>Dentro do jogo, com uma pessoa hospedando</h3>
+<p>Uma pessoa hospedou e a outra voou, com dois jogos abertos no mesmo PC. Cada voo durou 50 segundos, a uns 21 blocos por segundo.</p>
+<div class="t"><table>
+<thead>
+<tr>
+<th>Voo</th>
+<th>Avisos de travada</th>
+<th>Puxões</th>
+<th>Quedas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Mundo gerado, três rotas</strong></td>
+<td><strong>0</strong></td>
+<td><strong>0</strong></td>
+<td>0</td>
+</tr>
+<tr>
+<td>Terreno novo, primeira rota</td>
+<td>2</td>
+<td>5</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Terreno novo, segunda rota</td>
+<td>2</td>
+<td>5</td>
+<td>0</td>
+</tr>
+</tbody>
+</table></div>
+<p>O voo foi em modo espectador, não com o avião de verdade. O jogo só avisa atrasos acima de 2 segundos.</p>
 <h3>Limites</h3>
 <ul>
-<li>Os voos no mundo de 5.000 blocos foram com o Distant Horizons desligado e em lugares diferentes dos voos em terreno novo.</li>
+<li>Os voos nos mundos de 5.000 e de 10.000 blocos foram com o Distant Horizons desligado e em lugares diferentes dos voos em terreno novo.</li>
 <li>O PC do teste não é o de quem hospeda. Compare as situações, não os números exatos.</li>
 </ul>
-<p>Não testamos a rede de verdade, o Hamachi nem o jogo com tela.</p></article><article id="r2"><h2>As quedas</h2>
+<p>Não testamos a rede de verdade nem o Hamachi.</p></article><article id="r2"><h2>As quedas</h2>
 <p><strong>As quedas são um problema separado das travadas. A causa ainda não está provada.</strong></p>
 <h3>O que acontece</h3>
 <p>O servidor pergunta "está aí?" a cada 15 segundos. Se a resposta não chega até a próxima pergunta, ele derruba o jogador com "Tempo esgotado". Isso está no código do Minecraft 1.21.1.</p>
@@ -274,6 +324,7 @@ code{background:#0f0d0c;color:#b9e08e;padding:1px 5px;font-family:inherit;font-s
 <li>Os mods e as distâncias de visão eram os mesmos na noite anterior, que teve horas de jogo sem queda.</li>
 <li>Nenhum comando usado no jogo coincidiu com queda.</li>
 <li>Não houve crash no jogo.</li>
+<li>No teste com uma pessoa hospedando e outra jogando no mesmo PC, o servidor travou em terreno novo e ninguém caiu. Foram poucos minutos: reforça a suspeita da rede, mas não prova.</li>
 </ul>
 <h3>Suspeitas</h3>
 <ol>
@@ -283,9 +334,38 @@ code{background:#0f0d0c;color:#b9e08e;padding:1px 5px;font-family:inherit;font-s
 </ol>
 <h3>Sobre o TimeOutOut</h3>
 <p>O <a href="https://modrinth.com/mod/timeoutout">TimeOutOut</a> 1.0.4 promete aumentar a espera. Pelo código, com a configuração padrão, ele <strong>não deve evitar</strong> a queda dos 15 segundos no 1.21.1. Aumentar <code>keepAlivePacketIntervalSeconds</code> para 60 pode ajudar em pausas curtas. Ainda vamos testar.</p>
+<h3>Internet limitada: resultado parcial</h3>
+<p>Servidor e jogador ficaram em redes separadas, com 60 ms de ida e volta. O jogador voou 2 minutos e meio em cada limite, com o Distant Horizons mandando até 500 KB/s.</p>
+<div class="t"><table>
+<thead>
+<tr>
+<th>Limite</th>
+<th>Vezes testadas</th>
+<th>Caiu?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>8 megabits</td>
+<td>2</td>
+<td>não</td>
+</tr>
+<tr>
+<td>4 megabits</td>
+<td>2</td>
+<td>não</td>
+</tr>
+<tr>
+<td>2 megabits</td>
+<td>1</td>
+<td>não</td>
+</tr>
+</tbody>
+</table></div>
+<p>Até aqui, só a internet lenta não derrubou ninguém. Faltam as repetições e o limite de 200 KB/s.</p>
 <h3>Testes em andamento</h3>
 <ol>
-<li>Limitar a internet, com o Distant Horizons mandando até 500 e depois até 200 KB/s.</li>
+<li>Terminar o teste de internet limitada, com 500 e com 200 KB/s.</li>
 <li>Cortar a rede por 16 e por 35 segundos, com e sem o TimeOutOut.</li>
 <li>Congelar o servidor com o jogador no mesmo PC. Se cair, o problema é do servidor. Se não cair, está no caminho.</li>
 </ol></article><article id="r3"><h2>Como gerar o terreno</h2>
@@ -318,6 +398,8 @@ code{background:#0f0d0c;color:#b9e08e;padding:1px 5px;font-family:inherit;font-s
 </table></div>
 <p>Com 12 threads e o mundo grande, o ritmo ficou entre uns 50 e 150.</p>
 <p><strong>Resultado do mundo de 5.000 blocos:</strong> 394.709 chunks prontos, 7,3 GB, e o processador não passou de 70 graus. Nenhum chunk antigo sumiu.</p>
+<p><strong>Resultado do mundo de 10.000 blocos:</strong> partiu do mundo de 5.000 e levou mais 4 horas e meia, a uns 74 chunks por segundo no fim. O processador não passou de 71 graus. São uns 1,57 milhão de chunks prontos.</p>
+<p>O pacote para enviar, com o mundo compactado, ficou com 23,9 GB. Quem recebe precisa de uns 60 GB livres para baixar e extrair.</p>
 <div class="t"><table>
 <thead>
 <tr>
@@ -331,12 +413,8 @@ code{background:#0f0d0c;color:#b9e08e;padding:1px 5px;font-family:inherit;font-s
 <td>7,3 GB, medido</td>
 </tr>
 <tr>
-<td>8.000 blocos</td>
-<td>uns 20 GB, previsto</td>
-</tr>
-<tr>
-<td>10.700 blocos</td>
-<td>uns 35 GB, previsto</td>
+<td>10.000 blocos</td>
+<td>26 GB, medido</td>
 </tr>
 </tbody>
 </table></div>
@@ -390,6 +468,34 @@ code{background:#0f0d0c;color:#b9e08e;padding:1px 5px;font-family:inherit;font-s
 </tr>
 </tbody>
 </table></div>
+<h3>Prova com o mundo grande</h3>
+<p>Juntamos os 10.000 blocos em uma cópia do mundo que já estava sendo jogado.</p>
+<div class="t"><table>
+<thead>
+<tr>
+<th>Conferência</th>
+<th>Resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Chunks novos</td>
+<td>1.171.283</td>
+</tr>
+<tr>
+<td>Chunks prontos mantidos como estavam</td>
+<td>394.709</td>
+</tr>
+<tr>
+<td>Chunks visitados comparados</td>
+<td>22.418 de 22.418 iguais</td>
+</tr>
+<tr>
+<td>Baús e máquinas nesses chunks</td>
+<td>todos iguais</td>
+</tr>
+</tbody>
+</table></div>
 <h3>Regras</h3>
 <ul>
 <li>A semente e a versão precisam ser as mesmas. O programa confere e para se não forem.</li>
@@ -401,7 +507,7 @@ code{background:#0f0d0c;color:#b9e08e;padding:1px 5px;font-family:inherit;font-s
 <ul>
 <li>Só leva o mundo normal. Nether e End ficam como estão.</li>
 <li>Árvores podem sair cortadas na emenda.</li>
-<li>Falta provar com o mundo grande e ver dentro do jogo.</li>
+<li>Falta olhar as emendas dentro do jogo.</li>
 </ul></article><article id="r5"><h2>Mods e ajustes</h2>
 <p>Analisamos os 90 mods pelo código, pelos registros e pelos relatos de outras pessoas. <strong>Nenhum está provado como causa das quedas.</strong> Mude uma coisa por vez e guarde uma cópia do mundo.</p>
 <div class="t"><table>

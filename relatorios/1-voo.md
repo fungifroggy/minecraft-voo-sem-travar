@@ -19,6 +19,7 @@
 | Terreno novo, Distant Horizons gerando | 26 / 1 / 6 | 33 / 1 / 8 s | 6,8 / 4,6 / 4,8 |
 | **Terreno pronto, visão 16** | **0 / 0 / 0** | **0 s** | 15,7 / 16 / 16 |
 | **Mundo de 5.000 blocos, nove voos em outras três rotas** | **0 em todos** | **0 s** | 16 |
+| **Mundo de 10.000 blocos, três voos perto da borda** | **0 em todos** | **0 s** | 16 |
 | **Terreno novo com C2ME** | **0 / 0 / 0** | **0 s** | 10,4 / 16 / 15,6 |
 | **C2ME com o Distant Horizons gerando** | **0 / 0 / 0** | **0 s** | 8,4 / 14,2 / 13,7 |
 
@@ -42,9 +43,21 @@ Pelo código, quem hospeda não é puxado de volta. Por isso o dono do mundo pod
 
 Uma pausa na rede também prende os movimentos. Por isso, terreno pronto tira as travadas, mas não todos os puxões.
 
+## Dentro do jogo, com uma pessoa hospedando
+
+Uma pessoa hospedou e a outra voou, com dois jogos abertos no mesmo PC. Cada voo durou 50 segundos, a uns 21 blocos por segundo.
+
+| Voo | Avisos de travada | Puxões | Quedas |
+|---|---|---|---|
+| **Mundo gerado, três rotas** | **0** | **0** | 0 |
+| Terreno novo, primeira rota | 2 | 5 | 0 |
+| Terreno novo, segunda rota | 2 | 5 | 0 |
+
+O voo foi em modo espectador, não com o avião de verdade. O jogo só avisa atrasos acima de 2 segundos.
+
 ## Limites
 
-- Os voos no mundo de 5.000 blocos foram com o Distant Horizons desligado e em lugares diferentes dos voos em terreno novo.
+- Os voos nos mundos de 5.000 e de 10.000 blocos foram com o Distant Horizons desligado e em lugares diferentes dos voos em terreno novo.
 - O PC do teste não é o de quem hospeda. Compare as situações, não os números exatos.
 
-Não testamos a rede de verdade, o Hamachi nem o jogo com tela.
+Não testamos a rede de verdade nem o Hamachi.

@@ -14,6 +14,17 @@ Simulamos 167 obras feitas depois da cópia, com baús e entidades, e juntamos o
 | Chunks novos | 9.693 |
 | Entidades repetidas | nenhuma |
 
+## Prova com o mundo grande
+
+Juntamos os 10.000 blocos em uma cópia do mundo que já estava sendo jogado.
+
+| Conferência | Resultado |
+|---|---|
+| Chunks novos | 1.171.283 |
+| Chunks prontos mantidos como estavam | 394.709 |
+| Chunks visitados comparados | 22.418 de 22.418 iguais |
+| Baús e máquinas nesses chunks | todos iguais |
+
 ## Regras
 
 - A semente e a versão precisam ser as mesmas. O programa confere e para se não forem.
@@ -25,4 +36,4 @@ Simulamos 167 obras feitas depois da cópia, com baús e entidades, e juntamos o
 
 - Só leva o mundo normal. Nether e End ficam como estão.
 - Árvores podem sair cortadas na emenda.
-- Falta provar com o mundo grande e ver dentro do jogo.
+- Falta olhar as emendas dentro do jogo.

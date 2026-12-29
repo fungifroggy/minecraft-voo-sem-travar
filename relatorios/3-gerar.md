@@ -22,11 +22,14 @@ Com 12 threads e o mundo grande, o ritmo ficou entre uns 50 e 150.
 
 **Resultado do mundo de 5.000 blocos:** 394.709 chunks prontos, 7,3 GB, e o processador não passou de 70 graus. Nenhum chunk antigo sumiu.
 
+**Resultado do mundo de 10.000 blocos:** partiu do mundo de 5.000 e levou mais 4 horas e meia, a uns 74 chunks por segundo no fim. O processador não passou de 71 graus. São uns 1,57 milhão de chunks prontos.
+
+O pacote para enviar, com o mundo compactado, ficou com 23,9 GB. Quem recebe precisa de uns 60 GB livres para baixar e extrair.
+
 | Raio em volta da base | Tamanho |
 |---|---|
 | 5.000 blocos | 7,3 GB, medido |
-| 8.000 blocos | uns 20 GB, previsto |
-| 10.700 blocos | uns 35 GB, previsto |
+| 10.000 blocos | 26 GB, medido |
 
 ## Cuidados que aprendemos
 
