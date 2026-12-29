@@ -19,25 +19,28 @@ Cenário: Minecraft 1.21.1 Fabric, uns 90 mods, Distant Horizons 3.5.0, Create e
 | Situação | Tempo travado |
 |---|---|
 | Terreno novo, visão 16 | 31 s, 1 s e 6 s |
+| Terreno novo, repetido três horas depois | 31 s, 1 s e 7 s |
 | Terreno novo, visão 10 | 33 s, 1 s e 8 s |
 | **Terreno já gerado, visão 16** | **0 s, 0 s e 0 s** |
+| **Mundo de 5.000 blocos gerado, outras três rotas, três vezes cada** | **0 s nos nove voos** |
 | **Terreno novo com C2ME, visão 16** | **0 s, 0 s e 0 s** |
 
 Os testes foram em servidor sem tela, com jogadores simulados e sem internet no meio. Servem para comparar, não para prever o número exato em outro PC.
 
 ## Prós de gerar o mundo antes
 
-- **Voo sem travada:** nas três rotas do teste, o tempo travado caiu para zero.
+- **Voo sem travada:** o tempo travado caiu para zero, também nos nove voos no mundo grande.
+- **Menos puxões:** 92% dos avisos de avião ou barco puxado vieram até 15 segundos depois de uma travada.
 - **Mais terreno pronto à frente:** uns 16 chunks, contra 5 a 7 no terreno novo.
 - **Menos peso para quem hospeda:** o PC não cria terreno durante o jogo.
 - **Trabalho feito uma vez só:** fora da hora de jogar, e pode ser em outro PC.
 - **Visão de longe pronta:** o Distant Horizons já sai preenchido. Copiar isso para cada jogador ainda está em teste.
 - **Dá para parar e continuar:** a geração segue de onde estava.
-- **Mesmo mundo:** a semente é a mesma, e as construções ficaram intactas nos testes em cópias.
+- **Mesmo mundo:** a semente é a mesma, e as construções ficaram intactas: comparamos 22.418 chunks visitados, e todos os blocos, baús e máquinas estavam iguais.
 
 ## Contras
 
-- **Espaço:** uns 8 GB até 5.000 blocos da base e uns 35 GB até 10.700, pela nossa conta.
+- **Espaço:** 7,3 GB até 5.000 blocos da base. Até 10.700, uns 35 GB, pela nossa conta.
 - **Tempo:** leva horas e usa o processador inteiro.
 - **Tem limite:** fora da área gerada, a travada volta. Por isso vale usar o C2ME junto.
 - **Fica fixo:** se mudar os mods de terreno depois, o que já foi gerado não muda.
@@ -67,8 +70,8 @@ Testados em Linux, com Minecraft 1.21.1 e Distant Horizons 3.5.0.
 
 ## O que falta testar
 
-- O mundo grande, que ainda está sendo gerado.
-- As quedas, com servidor e jogador no mesmo PC.
+- As quedas, com a internet limitada e com o servidor congelado de propósito. Em andamento.
+- O jogo com e sem os mods suspeitos: Him, ssdh e uma opção do Lithium.
 - O resultado dentro do jogo, com todo mundo jogando.
 
 ## O que não está aqui

@@ -14,9 +14,11 @@
 | Situação | Travadas | Tempo travado | Chunks prontos à frente |
 |---|---|---|---|
 | Terreno novo, visão 16 | 30 / 1 / 6 | 31 / 1 / 6 s | 6,9 / 5,8 / 5,2 |
+| Terreno novo, repetido três horas depois | 31 / 1 / 6 | 31 / 1 / 7 s | 5,9 / 5,6 / 5,2 |
 | Terreno novo, visão 10 | 30 / 1 / 8 | 33 / 1 / 8 s | 5,6 / 4,4 / 4,0 |
 | Terreno novo, Distant Horizons gerando | 26 / 1 / 6 | 33 / 1 / 8 s | 6,8 / 4,6 / 4,8 |
 | **Terreno pronto, visão 16** | **0 / 0 / 0** | **0 s** | 15,7 / 16 / 16 |
+| **Mundo de 5.000 blocos, nove voos em outras três rotas** | **0 em todos** | **0 s** | 16 |
 | **Terreno novo com C2ME** | **0 / 0 / 0** | **0 s** | 10,4 / 16 / 15,6 |
 | **C2ME com o Distant Horizons gerando** | **0 / 0 / 0** | **0 s** | 8,4 / 14,2 / 13,7 |
 
@@ -34,8 +36,15 @@ Quando os movimentos ficam presos e chegam todos juntos, o servidor acha que o a
 | 2 s | 42 blocos | 32,5 blocos |
 | 3 s | 63 blocos | 53,5 blocos |
 
-Uma pausa na rede faz o mesmo. Por isso, terreno pronto tira as travadas, mas não todos os puxões.
+Nos registros do jogo de verdade, 580 de 629 avisos (92%) vieram até 15 segundos depois de uma travada do servidor. Já acontecia com barco, antes de existir avião no mundo.
+
+Pelo código, quem hospeda não é puxado de volta. Por isso o dono do mundo pode nem perceber o problema.
+
+Uma pausa na rede também prende os movimentos. Por isso, terreno pronto tira as travadas, mas não todos os puxões.
 
 ## Limites
+
+- Os voos no mundo de 5.000 blocos foram com o Distant Horizons desligado e em lugares diferentes dos voos em terreno novo.
+- O PC do teste não é o de quem hospeda. Compare as situações, não os números exatos.
 
 Não testamos a rede de verdade, o Hamachi nem o jogo com tela.

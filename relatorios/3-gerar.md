@@ -18,19 +18,22 @@ O comando é `/dh pregen start minecraft:overworld X Z RAIO`, com o raio em chun
 | Chunky com C2ME, sem visão de longe, 8 threads | 58 |
 | Distant Horizons com C2ME, 8 threads | 36 a 49 |
 
-Com 12 threads e o mundo grande, o ritmo está variando entre uns 50 e 150.
+Com 12 threads e o mundo grande, o ritmo ficou entre uns 50 e 150.
 
-| Raio em volta da base | Tamanho previsto |
+**Resultado do mundo de 5.000 blocos:** 394.709 chunks prontos, 7,3 GB, e o processador não passou de 70 graus. Nenhum chunk antigo sumiu.
+
+| Raio em volta da base | Tamanho |
 |---|---|
-| 5.000 blocos | uns 8 GB |
-| 8.000 blocos | uns 20 GB |
-| 10.700 blocos | uns 35 GB |
+| 5.000 blocos | 7,3 GB, medido |
+| 8.000 blocos | uns 20 GB, previsto |
+| 10.700 blocos | uns 35 GB, previsto |
 
 ## Cuidados que aprendemos
 
 - **O Distant Horizons pula onde já tem visão de longe,** mesmo que o terreno não exista. Tire o `DistantHorizons.sqlite` antigo da pasta `data` do mundo e guarde.
 - **`/dh pregen` só existe em servidor dedicado.** Em mundo aberto para LAN, use o Chunky, com o Distant Horizons fora da pasta de mods enquanto gera.
 - **Memória:** com 16 GB no PC, 9 GB para o Java apertou o resto. Com 7 GB ficou bom.
+- **Vilas do Towns and Towers:** o jogo deu 829 avisos ao montar um tipo de vila (`village_swedish`). Ela pode ter pedaços faltando. Ainda não olhamos no jogo.
 - **Os minérios do Create aparecem no terreno novo:** o zinco estava em quase todos os chunks da amostra.
 
 ## Gerar no próprio PC, com o Chunky

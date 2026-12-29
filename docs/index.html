@@ -57,12 +57,20 @@ code{background:#0f0d0c;color:#b9e08e;padding:1px 5px;font-family:inherit;font-s
 <td>31 s, 1 s e 6 s</td>
 </tr>
 <tr>
+<td>Terreno novo, repetido três horas depois</td>
+<td>31 s, 1 s e 7 s</td>
+</tr>
+<tr>
 <td>Terreno novo, visão 10</td>
 <td>33 s, 1 s e 8 s</td>
 </tr>
 <tr>
 <td><strong>Terreno já gerado, visão 16</strong></td>
 <td><strong>0 s, 0 s e 0 s</strong></td>
+</tr>
+<tr>
+<td><strong>Mundo de 5.000 blocos gerado, outras três rotas, três vezes cada</strong></td>
+<td><strong>0 s nos nove voos</strong></td>
 </tr>
 <tr>
 <td><strong>Terreno novo com C2ME, visão 16</strong></td>
@@ -73,17 +81,18 @@ code{background:#0f0d0c;color:#b9e08e;padding:1px 5px;font-family:inherit;font-s
 <p>Os testes foram em servidor sem tela, com jogadores simulados e sem internet no meio. Servem para comparar, não para prever o número exato em outro PC.</p>
 <h2>Prós de gerar o mundo antes</h2>
 <ul>
-<li><strong>Voo sem travada:</strong> nas três rotas do teste, o tempo travado caiu para zero.</li>
+<li><strong>Voo sem travada:</strong> o tempo travado caiu para zero, também nos nove voos no mundo grande.</li>
+<li><strong>Menos puxões:</strong> 92% dos avisos de avião ou barco puxado vieram até 15 segundos depois de uma travada.</li>
 <li><strong>Mais terreno pronto à frente:</strong> uns 16 chunks, contra 5 a 7 no terreno novo.</li>
 <li><strong>Menos peso para quem hospeda:</strong> o PC não cria terreno durante o jogo.</li>
 <li><strong>Trabalho feito uma vez só:</strong> fora da hora de jogar, e pode ser em outro PC.</li>
 <li><strong>Visão de longe pronta:</strong> o Distant Horizons já sai preenchido. Copiar isso para cada jogador ainda está em teste.</li>
 <li><strong>Dá para parar e continuar:</strong> a geração segue de onde estava.</li>
-<li><strong>Mesmo mundo:</strong> a semente é a mesma, e as construções ficaram intactas nos testes em cópias.</li>
+<li><strong>Mesmo mundo:</strong> a semente é a mesma, e as construções ficaram intactas: comparamos 22.418 chunks visitados, e todos os blocos, baús e máquinas estavam iguais.</li>
 </ul>
 <h2>Contras</h2>
 <ul>
-<li><strong>Espaço:</strong> uns 8 GB até 5.000 blocos da base e uns 35 GB até 10.700, pela nossa conta.</li>
+<li><strong>Espaço:</strong> 7,3 GB até 5.000 blocos da base. Até 10.700, uns 35 GB, pela nossa conta.</li>
 <li><strong>Tempo:</strong> leva horas e usa o processador inteiro.</li>
 <li><strong>Tem limite:</strong> fora da área gerada, a travada volta. Por isso vale usar o C2ME junto.</li>
 <li><strong>Fica fixo:</strong> se mudar os mods de terreno depois, o que já foi gerado não muda.</li>
@@ -129,8 +138,8 @@ code{background:#0f0d0c;color:#b9e08e;padding:1px 5px;font-family:inherit;font-s
 <p>Testados em Linux, com Minecraft 1.21.1 e Distant Horizons 3.5.0.</p>
 <h2>O que falta testar</h2>
 <ul>
-<li>O mundo grande, que ainda está sendo gerado.</li>
-<li>As quedas, com servidor e jogador no mesmo PC.</li>
+<li>As quedas, com a internet limitada e com o servidor congelado de propósito. Em andamento.</li>
+<li>O jogo com e sem os mods suspeitos: Him, ssdh e uma opção do Lithium.</li>
 <li>O resultado dentro do jogo, com todo mundo jogando.</li>
 </ul>
 <h2>O que não está aqui</h2>
@@ -162,6 +171,12 @@ code{background:#0f0d0c;color:#b9e08e;padding:1px 5px;font-family:inherit;font-s
 <td>6,9 / 5,8 / 5,2</td>
 </tr>
 <tr>
+<td>Terreno novo, repetido três horas depois</td>
+<td>31 / 1 / 6</td>
+<td>31 / 1 / 7 s</td>
+<td>5,9 / 5,6 / 5,2</td>
+</tr>
+<tr>
 <td>Terreno novo, visão 10</td>
 <td>30 / 1 / 8</td>
 <td>33 / 1 / 8 s</td>
@@ -178,6 +193,12 @@ code{background:#0f0d0c;color:#b9e08e;padding:1px 5px;font-family:inherit;font-s
 <td><strong>0 / 0 / 0</strong></td>
 <td><strong>0 s</strong></td>
 <td>15,7 / 16 / 16</td>
+</tr>
+<tr>
+<td><strong>Mundo de 5.000 blocos, nove voos em outras três rotas</strong></td>
+<td><strong>0 em todos</strong></td>
+<td><strong>0 s</strong></td>
+<td>16</td>
 </tr>
 <tr>
 <td><strong>Terreno novo com C2ME</strong></td>
@@ -230,8 +251,14 @@ code{background:#0f0d0c;color:#b9e08e;padding:1px 5px;font-family:inherit;font-s
 </tr>
 </tbody>
 </table></div>
-<p>Uma pausa na rede faz o mesmo. Por isso, terreno pronto tira as travadas, mas não todos os puxões.</p>
+<p>Nos registros do jogo de verdade, 580 de 629 avisos (92%) vieram até 15 segundos depois de uma travada do servidor. Já acontecia com barco, antes de existir avião no mundo.</p>
+<p>Pelo código, quem hospeda não é puxado de volta. Por isso o dono do mundo pode nem perceber o problema.</p>
+<p>Uma pausa na rede também prende os movimentos. Por isso, terreno pronto tira as travadas, mas não todos os puxões.</p>
 <h3>Limites</h3>
+<ul>
+<li>Os voos no mundo de 5.000 blocos foram com o Distant Horizons desligado e em lugares diferentes dos voos em terreno novo.</li>
+<li>O PC do teste não é o de quem hospeda. Compare as situações, não os números exatos.</li>
+</ul>
 <p>Não testamos a rede de verdade, o Hamachi nem o jogo com tela.</p></article><article id="r2"><h2>As quedas</h2>
 <p><strong>As quedas são um problema separado das travadas. A causa ainda não está provada.</strong></p>
 <h3>O que acontece</h3>
@@ -242,16 +269,26 @@ code{background:#0f0d0c;color:#b9e08e;padding:1px 5px;font-family:inherit;font-s
 <li>Em uma das quedas, o servidor estava funcionando: recebeu uma mensagem do chat na hora. Quem jogava deste lado só a viu uns 10 segundos depois.</li>
 <li>Na gravação da rede, em quase três horas fora das quedas, não houve nenhum buraco até o roteador nem até a internet.</li>
 <li>Perto de um grupo de quedas, este lado levou de 5 a 14 segundos para alcançar o próprio roteador.</li>
+<li>Antes de uma das quedas, as mensagens chegavam com atraso crescente: 7, 10 e 13 segundos. Parece uma fila enchendo, mas não há gravação da rede nesse minuto.</li>
+<li>Pelo código, só a travada do servidor não deve derrubar ninguém: a resposta é tratada fora da linha principal do jogo.</li>
+<li>Os mods e as distâncias de visão eram os mesmos na noite anterior, que teve horas de jogo sem queda.</li>
+<li>Nenhum comando usado no jogo coincidiu com queda.</li>
 <li>Não houve crash no jogo.</li>
 </ul>
 <h3>Suspeitas</h3>
 <ol>
 <li><strong>Pausa na rede</strong> de qualquer um dos lados, ou no Hamachi.</li>
-<li><strong>Fila de envio cheia:</strong> a visão de longe do Distant Horizons usa a mesma conexão da pergunta "está aí?". Se a fila passar de 15 segundos, o jogador cai, mesmo com a internet boa.</li>
+<li><strong>Fila de envio cheia:</strong> a visão de longe do Distant Horizons usa a mesma conexão da pergunta "está aí?". Se a fila passar de 15 segundos, o jogador cai. Contra essa ideia: em uma hora com muito mais dados passando, ninguém caiu.</li>
 <li><strong>Bloqueador de anúncios deste lado,</strong> que refazia a rede às vezes. Já foi ajustado, mas não está provado como causa.</li>
 </ol>
-<h3>Próximo teste</h3>
-<p>Servidor e jogador no mesmo PC, sem internet no meio. Se cair igual, o problema é do servidor. Se não cair, está no caminho.</p></article><article id="r3"><h2>Como gerar o terreno</h2>
+<h3>Sobre o TimeOutOut</h3>
+<p>O <a href="https://modrinth.com/mod/timeoutout">TimeOutOut</a> 1.0.4 promete aumentar a espera. Pelo código, com a configuração padrão, ele <strong>não deve evitar</strong> a queda dos 15 segundos no 1.21.1. Aumentar <code>keepAlivePacketIntervalSeconds</code> para 60 pode ajudar em pausas curtas. Ainda vamos testar.</p>
+<h3>Testes em andamento</h3>
+<ol>
+<li>Limitar a internet, com o Distant Horizons mandando até 500 e depois até 200 KB/s.</li>
+<li>Cortar a rede por 16 e por 35 segundos, com e sem o TimeOutOut.</li>
+<li>Congelar o servidor com o jogador no mesmo PC. Se cair, o problema é do servidor. Se não cair, está no caminho.</li>
+</ol></article><article id="r3"><h2>Como gerar o terreno</h2>
 <p><strong>Guarde uma cópia do mundo antes de tudo.</strong></p>
 <h3>O que usamos</h3>
 <p>Um servidor dedicado com os mesmos mods de terreno do mundo, mais:</p>
@@ -279,26 +316,27 @@ code{background:#0f0d0c;color:#b9e08e;padding:1px 5px;font-family:inherit;font-s
 </tr>
 </tbody>
 </table></div>
-<p>Com 12 threads e o mundo grande, o ritmo está variando entre uns 50 e 150.</p>
+<p>Com 12 threads e o mundo grande, o ritmo ficou entre uns 50 e 150.</p>
+<p><strong>Resultado do mundo de 5.000 blocos:</strong> 394.709 chunks prontos, 7,3 GB, e o processador não passou de 70 graus. Nenhum chunk antigo sumiu.</p>
 <div class="t"><table>
 <thead>
 <tr>
 <th>Raio em volta da base</th>
-<th>Tamanho previsto</th>
+<th>Tamanho</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>5.000 blocos</td>
-<td>uns 8 GB</td>
+<td>7,3 GB, medido</td>
 </tr>
 <tr>
 <td>8.000 blocos</td>
-<td>uns 20 GB</td>
+<td>uns 20 GB, previsto</td>
 </tr>
 <tr>
 <td>10.700 blocos</td>
-<td>uns 35 GB</td>
+<td>uns 35 GB, previsto</td>
 </tr>
 </tbody>
 </table></div>
@@ -307,6 +345,7 @@ code{background:#0f0d0c;color:#b9e08e;padding:1px 5px;font-family:inherit;font-s
 <li><strong>O Distant Horizons pula onde já tem visão de longe,</strong> mesmo que o terreno não exista. Tire o <code>DistantHorizons.sqlite</code> antigo da pasta <code>data</code> do mundo e guarde.</li>
 <li><strong><code>/dh pregen</code> só existe em servidor dedicado.</strong> Em mundo aberto para LAN, use o Chunky, com o Distant Horizons fora da pasta de mods enquanto gera.</li>
 <li><strong>Memória:</strong> com 16 GB no PC, 9 GB para o Java apertou o resto. Com 7 GB ficou bom.</li>
+<li><strong>Vilas do Towns and Towers:</strong> o jogo deu 829 avisos ao montar um tipo de vila (<code>village_swedish</code>). Ela pode ter pedaços faltando. Ainda não olhamos no jogo.</li>
 <li><strong>Os minérios do Create aparecem no terreno novo:</strong> o zinco estava em quase todos os chunks da amostra.</li>
 </ul>
 <h3>Gerar no próprio PC, com o Chunky</h3>
@@ -364,7 +403,7 @@ code{background:#0f0d0c;color:#b9e08e;padding:1px 5px;font-family:inherit;font-s
 <li>Árvores podem sair cortadas na emenda.</li>
 <li>Falta provar com o mundo grande e ver dentro do jogo.</li>
 </ul></article><article id="r5"><h2>Mods e ajustes</h2>
-<p>Tudo aqui é para <strong>quem hospeda</strong>. Os outros jogadores não precisam instalar nada. Mude uma coisa por vez.</p>
+<p>Analisamos os 90 mods pelo código, pelos registros e pelos relatos de outras pessoas. <strong>Nenhum está provado como causa das quedas.</strong> Mude uma coisa por vez e guarde uma cópia do mundo.</p>
 <div class="t"><table>
 <thead>
 <tr>
@@ -390,24 +429,91 @@ code{background:#0f0d0c;color:#b9e08e;padding:1px 5px;font-family:inherit;font-s
 <td>abriram junto com o C2ME, sem erro</td>
 </tr>
 <tr>
+<td><a href="https://modrinth.com/mod/timeoutout">TimeOutOut</a> 1.0.4</td>
+<td>esperar</td>
+<td>pelo código, o padrão não deve evitar a queda dos 15 segundos</td>
+</tr>
+<tr>
 <td>Packet Fixer, VMP, ScalableLux</td>
 <td>não pôr</td>
 <td>nenhum erro nos registros justifica</td>
 </tr>
 </tbody>
 </table></div>
+<h3>O que achamos nos mods instalados</h3>
+<div class="t"><table>
+<thead>
+<tr>
+<th>Mod</th>
+<th>O que achamos</th>
+<th>Prova</th>
+<th>Sugestão</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ssdh 1.0.3</td>
+<td>não combina com o Distant Horizons 3.5.0: refez a paisagem de longe 19 vezes, 10 só por entrar ou sair do Nether</td>
+<td>registros</td>
+<td>testar sem ele</td>
+</tr>
+<tr>
+<td>Him 3.0.0</td>
+<td>com o jogador no Nether, aparece no mundo normal e pode obrigar o servidor a carregar terreno na hora</td>
+<td>código</td>
+<td>testar sem ele</td>
+</tr>
+<tr>
+<td>Better Caves 3.1.6</td>
+<td>guarda dados de cada chunk e nunca apaga</td>
+<td>código</td>
+<td>manter; a 3.1.7 no Modrinth parece ser um arquivo de desenvolvimento, não atualizar</td>
+</tr>
+<tr>
+<td>Lithium 0.15.4</td>
+<td>pode prender chunks na memória (<a href="https://github.com/CaffeineMC/lithium/issues/783">relato 783</a>)</td>
+<td>relato na mesma versão</td>
+<td>manter; testar <code>mixin.world.game_events.dispatch=false</code></td>
+</tr>
+<tr>
+<td>Let's Do Foundation 1.1.3</td>
+<td>pode fechar o jogo com a placa suspensa</td>
+<td>conserto na 1.1.5</td>
+<td>atualizar no PC de todos</td>
+</tr>
+<tr>
+<td>Immersive Aircraft e Man of Many Planes</td>
+<td>não achamos pedido para carregar terreno; o peso vem da velocidade</td>
+<td>código</td>
+<td>manter</td>
+</tr>
+<tr>
+<td>Create Reforged 6.0.10.4</td>
+<td>as travadas já existiam antes dele</td>
+<td>registros</td>
+<td>manter</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Não tire mods de terreno de um mundo em uso.</strong> Isso pode estragar o mapa.</p>
 <h3>Distant Horizons, para testar</h3>
-<p>No arquivo <code>DistantHorizons.toml</code> de quem hospeda:</p>
+<p>No arquivo <code>DistantHorizons.toml</code> de <strong>quem hospeda</strong>:</p>
 <ul>
-<li><code>limitIfServerUnhealthy = true</code></li>
-<li><code>pauseIfMovingQuickly = true</code></li>
 <li><code>playerBandwidthLimit = 200</code></li>
 <li><code>globalBandwidthLimit = 400</code></li>
+</ul>
+<p>No PC de <strong>quem entra</strong>:</p>
+<ul>
 <li><code>enableAdaptiveTransferSpeed = true</code></li>
+</ul>
+<p><strong>Correção:</strong> antes, esta página mandava ligar essa última opção em quem hospeda. Lá ela não faz efeito. Também sugeria estas duas, que tiramos da lista:</p>
+<ul>
+<li><code>limitIfServerUnhealthy</code>: pode pausar o Distant Horizons quase o tempo todo.</li>
+<li><code>pauseIfMovingQuickly</code>: em quem hospeda, só olha a câmera do dono do mundo.</li>
 </ul>
 <p>O <a href="https://gitlab.com/distant-horizons-team/distant-horizons/-/wikis/1-user-guide/1-frequently-asked-questions/5-server-owners/Server-Owners">guia oficial</a> manda diminuir o envio quando aparece "Timed out". Os números são escolha nossa e <strong>ainda não foram testados</strong>.</p>
 <h3>Conflitos</h3>
-<p>Nenhum dos mods instalados está na <a href="https://gitlab.com/distant-horizons-team/distant-horizons/-/wikis/1-user-guide/1-frequently-asked-questions/4-mod-support/Mod-Support">lista oficial de incompatíveis</a> do Distant Horizons.</p></article><article id="r6"><h2>Mesa de esquemas do Create</h2>
+<p>O ssdh tem o problema descrito acima. Fora ele, nenhum dos mods instalados está na <a href="https://gitlab.com/distant-horizons-team/distant-horizons/-/wikis/1-user-guide/1-frequently-asked-questions/4-mod-support/Mod-Support">lista oficial de incompatíveis</a> do Distant Horizons.</p></article><article id="r6"><h2>Mesa de esquemas do Create</h2>
 <p><strong>A tela aparecia cortada e fora do lugar.</strong> No Create Reforged 6.0.10.4, uma versão não oficial para Fabric, o código recorta as posições antigas da imagem, mas as texturas são da versão nova.</p>
 <p>O programa <code>corrige_mesa_esquema.py</code> recebe o pacote de texturas do Create 6.0.10 que você já tem e cria outro, com duas imagens nas posições que o mod espera. O código do mod não muda.</p>
 <div class="t"><table>
